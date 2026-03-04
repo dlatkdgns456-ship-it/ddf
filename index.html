@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>현대식품관 유제품 검색</title>
+    <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.0.min.js"></script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; padding: 20px; color: #333; background-color: #fcfcfc; }
+        .search-container { max-width: 1200px; margin: 0 auto 30px; }
+        #myInput {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        #myInput:focus { border-color: #ff6b00; }
+
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card { background: #fff; padding: 10px; transition: 0.2s; border-radius: 4px; }
+        .product-card:hover { transform: translateY(-5px); }
+        
+        .img-box { position: relative; background: #f4f4f4; aspect-ratio: 1/1.1; margin-bottom: 15px; overflow: hidden; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .discount { position: absolute; top: 0; left: 0; background: #ff6b00; color: #fff; padding: 4px 8px; font-weight: bold; font-size: 13px; z-index: 10; }
+        
+        .p-name { font-size: 14px; margin-bottom: 10px; height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; }
+        .price-area { margin-bottom: 5px; display: flex; align-items: baseline; gap: 6px; }
+        .s-price { font-size: 18px; font-weight: bold; color: #111; }
+        .o-price { font-size: 13px; color: #999; text-decoration: line-through; }
+        
+        .shipping { font-size: 12px; color: #888; display: flex; align-items: center; gap: 4px; margin-top: 5px; }
+        .badge { display: inline-block; font-size: 10px; color: #999; border: 1px solid #eee; padding: 2px 6px; margin-top: 12px; background: #fafafa; }
+
+        @media (max-width: 1024px) { .wrap { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) { .wrap { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+<div class="search-container">
+    <input id="myInput" type="text" placeholder="찾으시는 유제품 이름을 입력하세요 (예: 우유)">
+</div>
+
+<div class="wrap">
+    <!-- AJAX로 데이터가 여기에 들어옵니다 -->
+</div>
+
+<script>
+$(function(){
+    // AJAX 실행
+    $.ajax({
+        url: "./products.json",
+        dataType: "json",
+        success: function(data){
+            if(data && data.length > 0){
+                renderProducts(data);
+            }
+        },
+        error: function() {
+            $(".wrap").html("<p style='grid-column: 1/-1; text-align: center; padding: 50px; color: #999;'>데이터를 불러오려면 웹 서버(Live Server 등)에서 실행해야 합니다.</p>");
+        }
+    });
+
+    // 화면 그리기 함수
+    function renderProducts(items) {
+        $(".wrap").empty();
+        items.forEach(function(p) {
+            var card = $("<div/>").addClass("product-card");
+            
+            var imgBox = $("<div/>").addClass("img-box");
+            if(p.discount) imgBox.append($("<div/>").addClass("discount").text(p.discount));
+            imgBox.append($("<img/>").attr("src", p.img).attr("alt", p.name));
+            
+            var info = $("<div/>").addClass("info-area").append(
+                $("<div/>").addClass("p-name").text(p.name),
+                $("<div/>").addClass("price-area").append(
+                    $("<span/>").addClass("s-price").text(p.sale_price + "원"),
+                    p.original_price ? $("<span/>").addClass("o-price").text(p.original_price + "원") : ""
+                ),
+                $("<div/>").addClass("shipping").html("🚚 <span>" + p.shipping + "원</span>")
+            );
+
+            if(p.badge) info.append($("<div/>").addClass("badge").text(p.badge));
+
+            card.append(imgBox, info);
+            $(".wrap").append(card);
+        });
+    }
+
+    // 검색 필터링
+    $("#myInput").on("keyup", function() {
+        var value = $(this).val().toLowerCase();
+        $(".product-card").each(function() {
+            var isMatch = $(this).text().toLowerCase().indexOf(value) > -1;
+            $(this).toggle(isMatch);
+        });
+    });
+});
+</script>
+
+</body>
+</html>

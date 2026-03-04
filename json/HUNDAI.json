@@ -1,0 +1,54 @@
+[
+  {
+    "id": "p001",
+    "name": "[그리팅] 무항생제 우유 (900ml)",
+    "discount_rate": "38%",
+    "sale_price": 3000,
+    "original_price": 4900,
+    "currency": "KRW",
+    "shipping_fee": 3500,
+    "image_placeholder": " 무항생제 우유 (900ml)]",
+    "badges": [],
+    "url": "product2_1.jpg"
+  },
+  {
+    "id": "p002",
+    "name": "[서울우유] 짜요짜요 3종",
+    "discount_rate": null,
+    "sale_price": 2650,
+    "original_price": null,
+    "currency": "KRW",
+    "shipping_fee": 3500,
+    "image_placeholder": " 짜요짜요 3종]",
+    "badges": [],
+    "url": "product2_2.jpg"
+  },
+  {
+    "id": "p003",
+    "name": "[한국야쿠르트] 내추럴플랜 무항생제 오메가 우유 (930ml)",
+    "discount_rate": null,
+    "sale_price": 7500,
+    "original_price": null,
+    "currency": "KRW",
+    "shipping_fee": 3500,
+    "image_placeholder": " 내추럴플랜 무항생제 오메가 우유 (930ml)]",
+    "badges": [
+      "H.Bonus 적용제외"
+    ],
+    "url": "product2_3.jpg"
+  },
+  {
+    "id": "p004",
+    "name": "[파스퇴르] 저온살균우유 (900ml×2)",
+    "discount_rate": "4%",
+    "sale_price": 7220,
+    "original_price": 7550,
+    "currency": "KRW",
+    "shipping_fee": 3500,
+    "image_placeholder": " 저온살균우유 (900ml×2)]",
+    "badges": [
+      "H.Bonus 적용제외"
+    ],
+    "url": "product2_4.jpg"
+  }
+]
